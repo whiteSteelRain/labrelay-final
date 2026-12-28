@@ -1,0 +1,71 @@
+{
+  "brand": "LabRelay",
+  "networks": [
+    {
+      "name": "labrelay",
+      "front_man": "front_man",
+      "hocon": "./labrelay.network.json",
+      "description": "Cross-lab replacement booking when a research instrument goes down: agents query partner facilities, code checks hard constraints, and booking happens only after user confirmation. Sandbox facilities; no real booking or payment.",
+      "tags": [
+        "agentified-website",
+        "research-infrastructure"
+      ],
+      "sample_queries": [
+        "Our confocal microscope just went down. I need 2 hours before 2027-01-08, budget $150, confocal-basic training.",
+        "Find the cheapest eligible slot and show why others were rejected.",
+        "Book the recommended slot."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Sandbox facilities are same-origin site actions for now. Split facilities onto separate origins before submission, add their origins here, and contact only after visitor consent."
+  },
+  "theme": {
+    "primary": "#145a8c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "labrelay",
+        "front_man": "front_man",
+        "aliases": [
+          "labrelay",
+          "front_man"
+        ],
+        "url": "labrelay"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": false,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "list_slots",
+      "find_slots",
+      "validate_quote",
+      "reserve_demo",
+      "get_receipt"
+    ]
+  }
+}

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>LabRelay · Recovery console</title>
+    <link rel="icon" href="/logo.svg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading" style="max-width:860px;margin:2rem auto;padding:0 1rem;font-family:system-ui,sans-serif">
+<h2 id="assistant-heading">Ask LabRelay</h2>
+<p>Your instrument failed. Your experiment doesn\'t have to. Tell the agents what went down; they query partner facilities and check hard constraints in code before booking.</p>
+<p>Your messages and this page\'s data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+<p id="assistant-status" role="status">Connecting the assistant…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+</section>
+<link rel="stylesheet" href="/assistant.css"><script type="module" src="/site.js"></script>
+</body>
+</html>
