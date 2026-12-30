@@ -36,7 +36,13 @@ export class AssistantMount {
    */
   static async start() {
     const status = document.querySelector("#assistant-status");
-    const siteBase = new URL("./", import.meta.url).href;
+    // The manifest, network and runtime live at the site root. If a bundler ever
+    // folds this file into an /assets/ chunk, import.meta.url points there instead,
+    // so step back to the root in that case.
+    const moduleDir = new URL("./", import.meta.url);
+    const siteBase = moduleDir.pathname.endsWith("/assets/")
+      ? new URL("/", moduleDir).href
+      : moduleDir.href;
     try {
       // Load the runtime here, so a missing or broken runtime is reported too.
       const { boot } = await import("./runtime/index.js");
