@@ -69,3 +69,5 @@ export class SiteActions {
   }
 }
 export default SiteActions;
+// The official runtime's loadActionModule requires a named registerActions export.
+export const registerActions = (actions) => SiteActions.registerActions(actions);
